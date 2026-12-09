@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking | CANTIKA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <section class="booking-section">
+        <div class="booking-heading">
+            <p class="subtitle">CANTIKA BEAUTY CLINIC</p>
+            <h1>Book Your Treatment</h1>
+            <p>Isi data berikut untuk melakukan booking.</p>
+        </div>
+
+        <form class="booking-form" id="bookingForm">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" required>
+            </div>
+
+            <div class="form-group">
+                <label for="telepon">Nomor Telepon</label>
+                <input type="tel" id="telepon" required>
+            </div>
+
+            <div class="form-group">
+                <label for="treatment">Pilih Treatment</label>
+                <select id="treatment" required>
+                    <option value="">Pilih Treatment</option>
+                    <option>Facial Treatment</option>
+                    <option>Acne Treatment</option>
+                    <option>Brightening Treatment</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tanggal">Tanggal Treatment</label>
+                <input type="date" id="tanggal" required>
+            </div>
+
+            <button type="submit" class="submit-button">
+                Confirm Booking
+            </button>
+
+            <p style="text-align:center; margin-top:20px;">
+                <a href="index.html">Kembali ke Home</a>
+            </p>
+        </form>
+    </section>
+
+    <script>
+        document.getElementById("bookingForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const booking = {
+                    nama: document.getElementById("nama").value,
+                    telepon: document.getElementById("telepon").value,
+                    treatment: document.getElementById("treatment").value,
+                    tanggal: document.getElementById("tanggal").value
+                };
+
+                sessionStorage.setItem(
+                    "cantikaBooking",
+                    JSON.stringify(booking)
+                );
+
+                window.location.href = "result.html";
+            });
+    </script>
+
+</body>
+</html>

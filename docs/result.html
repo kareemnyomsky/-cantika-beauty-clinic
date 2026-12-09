@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmation | CANTIKA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <section class="booking-section">
+        <div class="booking-form">
+            <div class="booking-heading">
+                <p class="subtitle">CANTIKA BEAUTY CLINIC</p>
+                <h1>Booking Berhasil!</h1>
+                <p>Berikut detail booking kamu.</p>
+            </div>
+
+            <div class="booking-details">
+                <p><strong>Nama:</strong> <span id="nama"></span></p>
+                <p><strong>Telepon:</strong> <span id="telepon"></span></p>
+                <p><strong>Treatment:</strong> <span id="treatment"></span></p>
+                <p><strong>Tanggal:</strong> <span id="tanggal"></span></p>
+            </div>
+
+            <a href="index.html" class="main-button">
+                Kembali ke Home
+            </a>
+        </div>
+    </section>
+
+    <script>
+        const booking = sessionStorage.getItem("cantikaBooking");
+
+        if (booking) {
+            const data = JSON.parse(booking);
+
+            document.getElementById("nama").textContent = data.nama;
+            document.getElementById("telepon").textContent = data.telepon;
+            document.getElementById("treatment").textContent = data.treatment;
+            document.getElementById("tanggal").textContent = data.tanggal;
+        } else {
+            document.querySelector(".booking-form").innerHTML =
+                "<h2>Data booking tidak ditemukan.</h2>" +
+                '<a href="booking.html">Kembali ke Booking</a>';
+        }
+    </script>
+
+</body>
+</html>
