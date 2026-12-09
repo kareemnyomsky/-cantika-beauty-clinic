@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Berhasil | CANTIKA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <section class="booking-section">
+
+        <div class="booking-form">
+
+            <div class="booking-heading">
+                <p class="subtitle">CANTIKA BEAUTY CLINIC</p>
+                <h1>Booking Berhasil!</h1>
+                <p>Terima kasih telah melakukan pemesanan.</p>
+            </div>
+
+            <h3>Detail Pemesanan</h3>
+
+            <div class="booking-details">
+                <p><strong>Nama:</strong> {{ nama }}</p>
+                <p><strong>Nomor Telepon:</strong> {{ telepon }}</p>
+                <p><strong>Treatment:</strong> {{ treatment }}</p>
+                <p><strong>Tanggal:</strong> {{ tanggal }}</p>
+            </div>
+
+            <a href="/" class="main-button">
+                Kembali ke Home
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+</html>
