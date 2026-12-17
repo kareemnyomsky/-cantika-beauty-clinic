@@ -41,6 +41,20 @@
                 <label for="tanggal">Tanggal Treatment</label>
                 <input type="date" id="tanggal" required>
             </div>
+            <div class="form-group">
+
+    <label for="jam">Jam Treatment</label>
+    <select id="jam" required>
+        <option value="">Pilih Jam</option>
+        <option>09:00</option>
+        <option>10:00</option>
+        <option>11:00</option>
+        <option>13:00</option>
+        <option>14:00</option>
+        <option>15:00</option>
+        <option>16:00</option>
+    </select>
+</div>
 
             <button type="submit" class="submit-button">
                 Confirm Booking
@@ -52,27 +66,44 @@
         </form>
     </section>
 
-    <script>
-        document.getElementById("bookingForm")
-            .addEventListener("submit", function(event) {
+    
+<script>
+    document.getElementById("bookingForm")
+        .addEventListener("submit", function(event) {
 
-                event.preventDefault();
+            event.preventDefault();
 
-                const booking = {
-                    nama: document.getElementById("nama").value,
-                    telepon: document.getElementById("telepon").value,
-                    treatment: document.getElementById("treatment").value,
-                    tanggal: document.getElementById("tanggal").value
-                };
+            const booking = {
+                nama: document.getElementById("nama").value,
+                telepon: document.getElementById("telepon").value,
+                treatment: document.getElementById("treatment").value,
+                tanggal: document.getElementById("tanggal").value,
+                jam: document.getElementById("jam").value,
+                status: "Menunggu"
+            };
 
-                sessionStorage.setItem(
-                    "cantikaBooking",
-                    JSON.stringify(booking)
-                );
+           // Simpan untuk halaman hasil booking
+sessionStorage.setItem(
+    "cantikaBooking",
+    JSON.stringify(booking)
+);
 
-                window.location.href = "result.html";
-            });
-    </script>
+// Simpan daftar booking untuk halaman admin
+let daftarBooking = JSON.parse(
+    localStorage.getItem("daftarBooking")
+) || [];
+
+daftarBooking.push(booking);
+
+localStorage.setItem(
+    "daftarBooking",
+    JSON.stringify(daftarBooking)
+);
+
+            window.location.href = "result.html";
+        });
+</script>
+
 
 </body>
 </html>

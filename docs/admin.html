@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CANTIKA</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .booking-summary {
+            margin: 25px 0;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .summary-card {
+            background: #f8eaf0;
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .summary-card h3 {
+            font-size: 28px;
+            margin: 0 0 5px;
+            color: #9b5272;
+        }
+
+        .summary-card p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .booking-card {
+            background: #fff;
+            border: 1px solid #eadde3;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 15px;
+        }
+
+        .booking-card select {
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 8px;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #eadde3;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .delete-button {
+            background: #b94b5b;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .summary-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="booking-section">
+        <div class="booking-form">
+
+            <div class="booking-heading">
+                <p class="subtitle">CANTIKA BEAUTY CLINIC</p>
+                <h1>Admin Dashboard</h1>
+                <p>Daftar booking pasien</p>
+            </div>
+
+            <!-- RINGKASAN BOOKING -->
+            <div class="booking-summary">
+                <h2>Ringkasan Booking</h2>
+
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h3 id="totalBooking">0</h3>
+                        <p>Total Booking</p>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3 id="menunggu">0</h3>
+                        <p>Menunggu</p>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3 id="dikonfirmasi">0</h3>
+                        <p>Dikonfirmasi</p>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3 id="selesai">0</h3>
+                        <p>Selesai</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PENCARIAN DAN FILTER -->
+            <h2>Daftar Booking Pasien</h2>
+
+            <input
+                type="text"
+                id="pencarianBooking"
+                class="search-input"
+                placeholder="Cari nama, telepon, atau status..."
+                oninput="cariBooking()"
+            >
+
+            <select
+                id="filterStatus"
+                class="search-input"
+                onchange="cariBooking()"
+            >
+                <option value="Semua">Semua Status</option>
+                <option value="Menunggu">Menunggu</option>
+                <option value="Dikonfirmasi">Dikonfirmasi</option>
+                <option value="Selesai">Selesai</option>
+            </select>
+
+            <!-- DAFTAR BOOKING -->
+            <div id="daftarBooking">
+                <p>Memuat data booking...</p>
+            </div>
+
+            <a href="index.html" class="main-button">
+                Kembali ke Home
+            </a>
+
+        </div>
+    </section>
+
+    <script>
+        // MENGAMBIL DATA BOOKING
+        function ambilBooking() {
+            return JSON.parse(
+                localStorage.getItem("daftarBooking")
+            ) || [];
+        }
+
+        // MENAMPILKAN RINGKASAN BOOKING
+        function tampilkanRingkasan() {
+            const daftarBooking = ambilBooking();
+
+            const jumlahMenunggu = daftarBooking.filter(
+                booking => booking.status === "Menunggu"
+            ).length;
+
+            const jumlahDikonfirmasi = daftarBooking.filter(
+                booking => booking.status === "Dikonfirmasi"
+            ).length;
+
+            const jumlahSelesai = daftarBooking.filter(
+                booking => booking.status === "Selesai"
+            ).length;
+
+            document.getElementById("totalBooking").textContent =
+                daftarBooking.length;
+
+            document.getElementById("menunggu").textContent =
+                jumlahMenunggu;
+
+            document.getElementById("dikonfirmasi").textContent =
+                jumlahDikonfirmasi;
+
+            document.getElementById("selesai").textContent =
+                jumlahSelesai;
+        }
+
+        // MENAMPILKAN DAFTAR BOOKING
+        function tampilkanBooking(dataBooking = null) {
+            const daftarBooking = ambilBooking();
+            const container = document.getElementById("daftarBooking");
+
+            const dataTampil = dataBooking === null
+                ? daftarBooking
+                : dataBooking;
+
+            container.innerHTML = "";
+
+            if (dataTampil.length === 0) {
+                container.innerHTML = daftarBooking.length === 0
+                    ? "<p>Belum ada booking pasien.</p>"
+                    : "<p>Booking tidak ditemukan.</p>";
+
+                tampilkanRingkasan();
+                return;
+            }
+
+            dataTampil.forEach((booking) => {
+                const index = daftarBooking.indexOf(booking);
+
+                const card = document.createElement("div");
+                card.className = "booking-card";
+
+                card.innerHTML = `
+                    <h3>Booking #${index + 1}</h3>
+                    <p><strong>Nama:</strong> ${booking.nama}</p>
+                    <p><strong>Telepon:</strong> ${booking.telepon}</p>
+                    <p><strong>Treatment:</strong> ${booking.treatment}</p>
+                    <p><strong>Tanggal:</strong> ${booking.tanggal}</p>
+                    <p><strong>Jam:</strong> ${booking.jam}</p>
+
+                    <p><strong>Status Booking:</strong></p>
+
+                    <select onchange="ubahStatus(${index}, this.value)">
+                        <option value="Menunggu" ${booking.status === "Menunggu" ? "selected" : ""}>Menunggu</option>
+                        <option value="Dikonfirmasi" ${booking.status === "Dikonfirmasi" ? "selected" : ""}>Dikonfirmasi</option>
+                        <option value="Selesai" ${booking.status === "Selesai" ? "selected" : ""}>Selesai</option>
+                    </select>
+
+                    <br>
+
+                    <button class="delete-button"
+                        onclick="hapusBooking(${index})">
+                        Hapus Booking
+                    </button>
+                `;
+
+                container.appendChild(card);
+            });
+
+            tampilkanRingkasan();
+        }
+
+        // PENCARIAN BERDASARKAN NAMA, TELEPON, DAN STATUS
+        function cariBooking() {
+            const kataKunci = document
+                .getElementById("pencarianBooking")
+                .value.toLowerCase()
+                .trim();
+
+            const statusDipilih = document
+                .getElementById("filterStatus")
+                .value;
+
+            const daftarBooking = ambilBooking();
+
+            const hasilPencarian = daftarBooking.filter(booking => {
+                const cocokNama =
+                    (booking.nama || "").toLowerCase().includes(kataKunci);
+
+                const cocokTelepon =
+                    (booking.telepon || "").toLowerCase().includes(kataKunci);
+
+                const cocokStatusTeks =
+                    (booking.status || "").toLowerCase().includes(kataKunci);
+
+                const cocokFilter =
+                    statusDipilih === "Semua" ||
+                    booking.status === statusDipilih;
+
+                return (
+                    (cocokNama || cocokTelepon || cocokStatusTeks) &&
+                    cocokFilter
+                );
+            });
+
+            tampilkanBooking(hasilPencarian);
+        }
+
+        // MENGUBAH STATUS BOOKING
+        function ubahStatus(index, statusBaru) {
+            const daftarBooking = ambilBooking();
+
+            daftarBooking[index].status = statusBaru;
+
+            localStorage.setItem(
+                "daftarBooking",
+                JSON.stringify(daftarBooking)
+            );
+
+            cariBooking();
+
+            alert("Status booking berhasil diperbarui!");
+        }
+
+        // MENGHAPUS BOOKING
+        function hapusBooking(index) {
+            const konfirmasi = confirm(
+                "Apakah kamu yakin ingin menghapus booking ini?"
+            );
+
+            if (konfirmasi) {
+                const daftarBooking = ambilBooking();
+
+                daftarBooking.splice(index, 1);
+
+                localStorage.setItem(
+                    "daftarBooking",
+                    JSON.stringify(daftarBooking)
+                );
+
+                cariBooking();
+
+                alert("Booking berhasil dihapus!");
+            }
+        }
+
+        // MENJALANKAN DASHBOARD
+        tampilkanBooking();
+    </script>
+
+</body>
+</html>

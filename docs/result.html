@@ -22,6 +22,8 @@
                 <p><strong>Telepon:</strong> <span id="telepon"></span></p>
                 <p><strong>Treatment:</strong> <span id="treatment"></span></p>
                 <p><strong>Tanggal:</strong> <span id="tanggal"></span></p>
+                <p><strong>Jam:</strong> <span id="jam"></span></p>
+                <p><strong>Status:</strong> <span id="status"></span></p>
             </div>
 
             <a href="index.html" class="main-button">
@@ -40,6 +42,8 @@
             document.getElementById("telepon").textContent = data.telepon;
             document.getElementById("treatment").textContent = data.treatment;
             document.getElementById("tanggal").textContent = data.tanggal;
+            document.getElementById("jam").textContent = data.jam;
+            document.getElementById("status").textContent = data.status;
         } else {
             document.querySelector(".booking-form").innerHTML =
                 "<h2>Data booking tidak ditemukan.</h2>" +
